@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:servervanilla2026/config/constants/firebase_options.dart';
 import 'package:servervanilla2026/l10n/app_localizations.dart';
@@ -7,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:servervanilla2026/config/routes/routes.dart';
 import 'package:servervanilla2026/data/sharedprefs/shared_auth.dart';
 import 'dart:html' as html;
@@ -67,5 +67,35 @@ class _MyAppState extends ConsumerState<MyApp> {
       supportedLocales: const [Locale('en'), Locale('hi')],
       routerConfig: widget.routes,
     );
+  }
+}
+
+Future<void> copyCollectionDocument({
+  required String sourceCollection,
+  required String targetCollection,
+  required String docId,
+  String? newDocId,
+}) async {
+  try {
+    FirebaseFirestore firestore = FirebaseFirestore.instance;
+
+    DocumentSnapshot sourceDoc = await firestore
+        .collection(sourceCollection)
+        .doc(docId)
+        .get();
+
+    if (!sourceDoc.exists) {
+      print("Document does not exist in the source collection.");
+      return;
+    }
+
+    Map<String, dynamic> data = sourceDoc.data() as Map<String, dynamic>;
+
+    String targetDocId = newDocId ?? docId;
+    await firestore.collection(targetCollection).doc(targetDocId).set(data);
+
+    print("Document copied successfully!");
+  } catch (e) {
+    print("Error copying document: $e");
   }
 }

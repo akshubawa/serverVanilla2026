@@ -7,11 +7,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:servervanilla2026/config/assets/color_manager.dart';
 import 'package:servervanilla2026/data/firebase/admin/settings/firebase_settings.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_categories_page.dart';
+import 'package:servervanilla2026/data/firebase/main/cms/firebase_customer_page.dart';
+import 'package:servervanilla2026/data/firebase/main/cms/firebase_electrician_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_goods_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_home_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_markets_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_places_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_products_page.dart';
+import 'package:servervanilla2026/data/firebase/main/cms/firebase_retailer_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_services_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_sourcing_page.dart';
 import 'package:servervanilla2026/data/firebase/main/cms/firebase_support_page.dart';
@@ -166,15 +169,39 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
         }
       }
 
-      if (selectedSection == "Sourcing") {
+      if (selectedSection == "Customer") {
         if (currentLanguage == "en") {
-          homepageDetails = await FirebaseSourcingPage.fetchSourcingPageData(
+          homepageDetails = await FirebaseCustomerPage.fetchCustomerPageData(
             pageID: selectedSectionId,
           );
         }
         if (currentLanguage == "hi") {
           homepageDetails =
-              await FirebaseSourcingPage.fetchHindiSourcingPageData(
+              await FirebaseCustomerPage.fetchHindiCustomerPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selectedSection == "Retailer") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseRetailerPage.fetchRetailerPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseRetailerPage.fetchHindiRetailerPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selectedSection == "Electrician") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseElectricianPage.fetchElectricianPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseElectricianPage.fetchHindiElectricianPageData(
                 pageID: selectedSectionId,
               );
         }
@@ -189,77 +216,8 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
             pageID: selectedSectionId,
           );
         }
-      } else if (selectedSection == "Goods") {
-        if (currentLanguage == "en") {
-          homepageDetails = await FirebaseGoodsPage.fetchGoodsPageData(
-            pageID: selectedSectionId,
-          );
-        }
-        if (currentLanguage == "hi") {
-          homepageDetails = await FirebaseGoodsPage.fetchHindiGoodsPageData(
-            pageID: selectedSectionId,
-          );
-        }
-      } else if (selectedSection == "Services") {
-        if (currentLanguage == "en") {
-          homepageDetails = await FirebaseServicesPage.fetchServicesPageData(
-            pageID: selectedSectionId,
-          );
-        }
-        if (currentLanguage == "hi") {
-          homepageDetails =
-              await FirebaseServicesPage.fetchHindiServicesPageData(
-                pageID: selectedSectionId,
-              );
-        }
-      } else if (selectedSection == "Markets") {
-        if (currentLanguage == "en") {
-          homepageDetails = await FirebaseMarketsPage.fetchGoodsPageData(
-            pageID: selectedSectionId,
-          );
-        }
-        if (currentLanguage == "hi") {
-          homepageDetails = await FirebaseMarketsPage.fetchHindiMarketsPageData(
-            pageID: selectedSectionId,
-          );
-        }
-      } else if (selectedSection == "Products") {
-        if (currentLanguage == "en") {
-          homepageDetails = await FirebaseProductsPage.fetchPageData(
-            pageID: selectedSectionId,
-          );
-        }
-        if (currentLanguage == "hi") {
-          homepageDetails =
-              await FirebaseProductsPage.fetchHindiProductsPageData(
-                pageID: selectedSectionId,
-              );
-        }
-      } else if (selectedSection == "Places") {
-        if (currentLanguage == "en") {
-          homepageDetails = await FirebasePlacesPage.fetchPlacesPageData(
-            pageID: selectedSectionId,
-          );
-        }
-        if (currentLanguage == "hi") {
-          homepageDetails = await FirebasePlacesPage.fetchHindiPlacesPageData(
-            pageID: selectedSectionId,
-          );
-        }
-      } else if (selectedSection == "Categories") {
-        if (currentLanguage == "en") {
-          homepageDetails =
-              await FirebaseCategoriesPage.fetchCategoriesPageData(
-                pageID: selectedSectionId,
-              );
-        }
-        if (currentLanguage == "hi") {
-          homepageDetails =
-              await FirebaseCategoriesPage.fetchHindiCategoriesPageData(
-                pageID: selectedSectionId,
-              );
-        }
-      } else {
+      } 
+      else {
         homepageDetails = await FirebaseHomePage.fetchPageData(
           pageID: selectedSectionId,
         );
@@ -284,12 +242,12 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
         setState(() {});
       }
 
-      posts = await ref.read(
-        fetchPostsUserProvider(
-          userDataId: otherUserDataId,
-          language: currentLanguage,
-        ).future,
-      );
+      // posts = await ref.read(
+      //   fetchPostsUserProvider(
+      //     userDataId: otherUserDataId,
+      //     language: currentLanguage,
+      //   ).future,
+      // );
       otherUserData = await FirebaseUserData.getUserDataUsingDataId(
         otherUserDataId,
       );
@@ -332,7 +290,43 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
           String pageID = getPageID(selected);
           print("This is pageId $pageID");
 
-          if (selected == "Goods") {
+          if (selectedSection == "Customer") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseCustomerPage.fetchCustomerPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseCustomerPage.fetchHindiCustomerPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selectedSection == "Retailer") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseRetailerPage.fetchRetailerPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseRetailerPage.fetchHindiRetailerPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selectedSection == "Electrician") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseElectricianPage.fetchElectricianPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseElectricianPage.fetchHindiElectricianPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selected == "Goods") {
             if (currentLanguage == "en") {
               homepageDetails = await FirebaseGoodsPage.fetchGoodsPageData(
                 pageID: pageID,
@@ -453,12 +447,12 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
                 homepageDetails!.featuredCardMainSubheading;
             setState(() {});
           }
-          posts = await ref.read(
-            fetchPostsUserProvider(
-              userDataId: otherUserDataId,
-              language: currentLanguage,
-            ).future,
-          );
+          // posts = await ref.read(
+          //   fetchPostsUserProvider(
+          //     userDataId: otherUserDataId,
+          //     language: currentLanguage,
+          //   ).future,
+          // );
           otherUserData = await FirebaseUserData.getUserDataUsingDataId(
             otherUserDataId,
           );
@@ -472,6 +466,43 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
           });
         },
         onLanguageMenu: (String selectedLanguage) async {
+          if (selectedSection == "Customer") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseCustomerPage.fetchCustomerPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseCustomerPage.fetchHindiCustomerPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selectedSection == "Retailer") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseRetailerPage.fetchRetailerPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseRetailerPage.fetchHindiRetailerPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else if (selectedSection == "Electrician") {
+        if (currentLanguage == "en") {
+          homepageDetails = await FirebaseElectricianPage.fetchElectricianPageData(
+            pageID: selectedSectionId,
+          );
+        }
+        if (currentLanguage == "hi") {
+          homepageDetails =
+              await FirebaseElectricianPage.fetchHindiElectricianPageData(
+                pageID: selectedSectionId,
+              );
+        }
+      } else
           if (selectedSection == "Goods") {
             if (selectedLanguage == "hi") {
               homepageDetails = await FirebaseGoodsPage.fetchHindiGoodsPageData(
@@ -589,12 +620,12 @@ class _SectionHomePageState extends ConsumerState<SectionHomePage> {
           }
           setState(() {});
           currentLanguage = selectedLanguage;
-          posts = await ref.read(
-            fetchPostsUserProvider(
-              userDataId: otherUserDataId,
-              language: currentLanguage,
-            ).future,
-          );
+          // posts = await ref.read(
+          //   fetchPostsUserProvider(
+          //     userDataId: otherUserDataId,
+          //     language: currentLanguage,
+          //   ).future,
+          // );
           otherUserData = await FirebaseUserData.getUserDataUsingDataId(
             otherUserDataId,
           );

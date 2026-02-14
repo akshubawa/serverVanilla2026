@@ -140,7 +140,7 @@ flutter:
     - assets/icon/sutra_cropped.jpg
     - assets/icon/sutras_logo.png
     - assets/google_logo.png
-    - assets/
+    - .env
     
   #   - images/a_dot_ham.jpeg
 
