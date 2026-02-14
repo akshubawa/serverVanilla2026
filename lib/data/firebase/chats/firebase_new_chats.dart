@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:servervanilla2026/config/constants/api_keys.dart';
 import 'package:servervanilla2026/data/firebase/chats/sub_chats/book_slot_chats.dart';
 import 'package:servervanilla2026/data/firebase/chats/sub_chats/change_useroles.dart';
 
@@ -534,8 +535,7 @@ class NewFirebaseChats {
     required String sessionId,
     // required String otherUserDataId,
   }) async {
-    const openApiKey =
-        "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";
+    final openApiKey = ApiKeys.openAiApiKey;
     final dio = Dio();
     try {
       List<Map<String, dynamic>> messages = [];

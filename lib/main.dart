@@ -1,3 +1,4 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:servervanilla2026/config/constants/firebase_options.dart';
 import 'package:servervanilla2026/l10n/app_localizations.dart';
 import 'package:url_strategy/url_strategy.dart';
@@ -9,12 +10,17 @@ import 'package:go_router/go_router.dart';
 
 import 'package:servervanilla2026/config/routes/routes.dart';
 import 'package:servervanilla2026/data/sharedprefs/shared_auth.dart';
+import 'dart:html' as html;
 
 final localeProvider = StateProvider<Locale>((ref) => const Locale('en'));
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setPathUrlStrategy();
+  final host = html.window.location.host;
+  if (host.contains('localhost')) {
+    await dotenv.load();
+  }
   await SharedPrefs().init();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

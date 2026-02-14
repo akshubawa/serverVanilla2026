@@ -53,12 +53,12 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBkCPJAtD23b5MlicH6BgaOfkPwN_2MYMs',
-    appId: '1:949013486992:web:451dd4670cd9b7c630e715',
-    messagingSenderId: '949013486992',
-    projectId: 'vanillainternet2025',
-    authDomain: 'vanillainternet2025.firebaseapp.com',
-    storageBucket: 'vanillainternet2025.appspot.com',
-    measurementId: 'G-DSEDBT7ECQ',
+    apiKey: 'AIzaSyA8_oCBC8I8LYKDetEI6duB34TZObJwRfk',
+    appId: '1:130580434187:web:7a13fad040bffda642a60e',
+    messagingSenderId: '130580434187',
+    projectId: 'servervanilla2026',
+    authDomain: 'servervanilla2026.firebaseapp.com',
+    storageBucket: 'servervanilla2026.firebasestorage.app',
+    measurementId: 'G-L98DTYXN48',
   );
 }
